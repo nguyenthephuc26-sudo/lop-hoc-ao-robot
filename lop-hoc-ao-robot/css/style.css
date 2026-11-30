@@ -298,3 +298,32 @@ header.top,.chapnav{min-width:0;max-width:100%}
 .wj td{font:12.5px var(--f-ui)}
 .wj td b{font-family:var(--f-mono)}
 @media (max-width:520px){.wjn{display:none}.wbar{min-width:84px}.wj th,.wj td{padding-left:4px;padding-right:4px}}
+/* v9: ô nhập số, đồ thị, 8 nghiệm, nhập góc, đổi ống */
+.theta input.thn{width:58px;flex:none}
+.wnum{display:inline-flex;align-items:center;gap:4px;font:13px var(--f-ui);color:var(--ink)}
+.wnum input{width:70px;font:13px var(--f-mono);padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.wchart{width:100%;height:230px;display:block;touch-action:none;cursor:crosshair;margin-top:8px;background:var(--bg);border-radius:8px}
+.wleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font:12px var(--f-ui)}
+.wleg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:3px}
+.wsols{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
+.wsol{text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:8px 10px;font:12.5px var(--f-ui);line-height:1.45;cursor:pointer}
+.wsol:hover{border-color:var(--accent)}
+.wsol.used{border-color:var(--ok)}
+.wsol[aria-pressed="true"]{border-color:#c2255c;box-shadow:0 0 0 2px rgba(194,37,92,.25)}
+.wsol small{color:var(--muted)}
+.wsol code{font:11.5px var(--f-mono);white-space:pre-wrap;word-spacing:2px}
+.wman{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wman label{display:flex;flex-direction:column;gap:3px;font:600 12px var(--f-ui)}
+.wman input{font:14px var(--f-mono);padding:6px 7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.wman input.bad{border-color:var(--bad);color:var(--bad);background:rgba(224,49,49,.08)}
+.wman small{font:11px var(--f-mono);color:var(--muted)}
+.wpipe{display:grid;gap:8px}
+.wpipe label{display:grid;grid-template-columns:minmax(120px,170px) 1fr 76px;align-items:center;gap:8px;font:13px var(--f-ui)}
+.wpipe input[type=range]{width:100%;accent-color:#d9480f}
+.wpipe input[type=number]{font:13px var(--f-mono);padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.wpmsg{margin-top:10px;padding:8px 10px;border-radius:8px;font:13px var(--f-ui);line-height:1.45}
+.wpmsg:empty{display:none}
+.wpmsg.ok{background:rgba(47,158,68,.1);border-left:4px solid var(--ok)}
+.wpmsg.warn{background:rgba(217,72,15,.1);border-left:4px solid #d9480f}
+.wpmsg.bad{background:rgba(224,49,49,.1);border-left:4px solid var(--bad)}
+@media (max-width:520px){.wman{grid-template-columns:repeat(2,minmax(0,1fr))}.wpipe label{grid-template-columns:1fr 72px}.wpipe label span{grid-column:1/-1}.wman input,.wnum input,.wpipe input[type=number],.theta input.thn{font-size:16px}}

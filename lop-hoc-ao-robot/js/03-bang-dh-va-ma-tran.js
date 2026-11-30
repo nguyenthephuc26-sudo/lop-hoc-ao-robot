@@ -9,13 +9,14 @@ function buildTable(){
     <td><input id="a${i}" type="number" step="0.05" value="${r.a}" aria-label="a${i+1}"></td>
     <td><input id="al${i}" type="number" step="15" value="${r.al}" aria-label="alpha${i+1}"></td>
     <td><input id="d${i}" type="number" step="0.05" value="${r.d}" aria-label="d${i+1}"></td>
-    <td class="var"><div class="theta"><input id="th${i}" type="range" min="-180" max="180" step="1" value="${r.th}" aria-label="theta${i+1}"><output id="tho${i}">${r.th}°</output></div></td>`;
+    <td class="var"><div class="theta"><input id="th${i}" type="range" min="-180" max="180" step="1" value="${r.th}" aria-label="theta${i+1}"><input id="tho${i}" class="thn" type="number" step="1" min="-180" max="180" value="${r.th}" aria-label="theta${i+1} (độ)"></div></td>`;
     body.appendChild(tr);
     ['a','al','d'].forEach(k=>document.getElementById(k+i).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){dh[i][k]=v;update();}}));
     document.getElementById('th'+i).addEventListener('input',e=>{stopAnim();dh[i].th=+e.target.value;update();});
+    const tn=document.getElementById('tho'+i);const go=()=>{const v=parseFloat(tn.value);if(!isNaN(v)){const q=dh.map(r=>r.th);q[i]=wrap(v);animateTo(q);}};tn.addEventListener('change',go);tn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});
   });
 }
-function syncSliders(){dh.forEach((r,i)=>{document.getElementById('th'+i).value=Math.round(r.th);document.getElementById('tho'+i).textContent=r.th.toFixed(0)+'°';});}
+function syncSliders(){dh.forEach((r,i)=>{document.getElementById('th'+i).value=Math.round(r.th);const tn=document.getElementById('tho'+i);if(document.activeElement!==tn)tn.value=Math.round(r.th);});}
 
 /* ---------- hiển thị ma trận ---------- */
 function f(v){const x=Math.abs(v)<5e-4?0:v;return x.toFixed(3);}

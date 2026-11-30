@@ -1425,9 +1425,20 @@
     <li><b>▶ Chạy / ⏸ Dừng</b>, thanh trượt để tua tới khung hình bất kỳ, chọn tốc độ 0,5× đến 4×.</li>
     <li><b>Góc nhìn:</b> toàn cảnh, cận mối hàn (camera bám mỏ hàn), cận mối nối, từ trên xuống, nhìn ngang, bám cổ tay, nhìn từ phía sau robot. Ở góc nhìn cố định có thể kéo để xoay, cuộn hoặc chụm hai ngón để phóng to.</li>
     <li><b>Bảng góc 6 khớp</b> S L U R B T: cột θ D-H là góc dùng trong công thức, cột góc robot là số hiện trên tay dạy Yaskawa, thanh màu cho biết khớp đang ở đâu trong giới hạn.</li>
+    <li><b>Hệ tọa độ {0}…{6}:</b> nút "Ẩn/Hiện hệ tọa độ" trên khung 3D bật tắt các hệ D-H gắn ở từng khớp, đúng như bảng D-H ở mục 7.4. Tích "Làm mờ robot" để nhìn xuyên qua thân robot.</li>
     <li><b>Thử xoay riêng một khớp:</b> cộng thêm vài chục độ vào một khớp để thấy mỏ hàn rời khỏi đường hàn ngay. Đó là lý do phải giải động học ngược chính xác.</li>
   </ul>
   <div class="tries"><button class="try" type="button" data-weld="test:4">▶ Thử gập cổ tay B thêm 40°</button><button class="try" type="button" data-weld="cam:joint">▶ Nhìn cận mối nối</button></div>
+  <p>Các công cụ để tự kiểm chứng lý thuyết, nằm dưới bảng góc khớp:</p>
+  <ul>
+    <li><b>Đồ thị theo thời gian:</b> vẽ 6 góc khớp suốt chương trình (về nhà → tiếp cận → hàn → rút ra → về nhà). Bấm hoặc kéo trên đồ thị để tua robot. Đổi sang đồ thị vận tốc khớp q̇ để thấy khớp nào phải quay nhanh nhất.</li>
+    <li><b>8 nghiệm động học ngược (chương 5):</b> tại một điểm hàn, liệt kê đủ 8 tư thế khớp cho cùng vị trí và hướng mỏ hàn, kèm nhận xét vai quay về phía điểm hay với qua đầu, khuỷu trên hay dưới, θ₅ dương hay âm. Bấm một nghiệm để hiện robot mờ màu hồng ở tư thế đó, so với robot thật.</li>
+    <li><b>Nhập góc khớp (chương 4):</b> gõ thẳng 6 góc θ rồi bấm Enter, robot đi tới tư thế đó và hiện ma trận ⁰T của đầu mỏ hàn. Ô đỏ là góc vượt giới hạn của GP7. Bảng D-H ở chương 4–6 cũng gõ được số θ thay vì chỉ kéo thanh trượt.</li>
+    <li><b>Vận tốc khớp (chương 6):</b> nhập tốc độ hàn (mm/s), chương trình giải q̇ = J⁻¹·v ở từng điểm và so với tốc độ tối đa từng trục của GP7 trong catalog.</li>
+    <li><b>Đổi kích thước ống:</b> đổi bán kính hai ống và vị trí ống, mọi thứ được tính lại. Đặt ống quá xa sẽ thấy robot báo không với tới, đúng như điều kiện |c₃| ≤ 1 ở chương 5.</li>
+    <li><b>Tải bảng góc khớp (CSV):</b> lưu toàn bộ góc 6 khớp của 411 khung hình để mở bằng Excel hoặc MATLAB và vẽ lại.</li>
+  </ul>
+  <div class="tries"><button class="try" type="button" data-weld="sols">▶ Xem 8 nghiệm tại φ = 0°</button><button class="try" type="button" data-weld="chart:qd">▶ Đồ thị vận tốc khớp khi hàn</button></div>
 
   <h3>7.4 Kiến thức lấy từ từng chương</h3>
   <p>Mỗi phần của đồ án dùng đúng một phần lý thuyết phía trên. Bấm vào tên chương để mở lại phần đó.</p>
@@ -1453,6 +1464,7 @@
   </div>
 
   <h3>7.5 Kết quả và kiểm chứng</h3>
+  <p class="note" style="margin-top:0">Các số dưới đây ứng với kích thước ống gốc (R = 100 mm, r = 50 mm, tâm ống lớn cách đế robot 500 mm). Đổi kích thước ống thì số trong bản mô phỏng đổi theo.</p>
   <div class="tbl"><table>
     <tr><th>Tiêu chí</th><th>Kết quả</th></tr>
     <tr><td>Sai số vị trí đầu mỏ hàn, thay nghiệm ngược vào động học thuận</td><td>lớn nhất 4,9·10⁻¹³ mm trên cả 411 khung hình</td></tr>
@@ -1480,10 +1492,11 @@
         <option value="full">Toàn cảnh</option><option value="weld">Cận mối hàn (bám mỏ hàn)</option><option value="joint">Cận mối nối</option>
         <option value="top">Từ trên xuống</option><option value="side">Nhìn ngang</option><option value="wrist">Bám cổ tay</option><option value="back">Sau lưng robot</option>
       </select>
+      <button class="btn" id="wFrames" type="button" aria-pressed="true">Ẩn hệ tọa độ</button>
       <button class="btn primary" id="wPlay" type="button">▶ Chạy</button>
     </div>
     <figure class="wcut"><svg id="wCut" viewBox="-1.15 -1.35 2.3 2.05" aria-label="Mặt cắt tại mối hàn"></svg><figcaption>Mặt cắt tại mối hàn</figcaption></figure>
-    <div class="legend"><span style="color:#9466bd"><b>n</b></span><span style="color:#2ca02c"><b>s</b> (hướng đi)</span><span style="color:#d62728"><b>a</b> (trục mỏ hàn)</span><span style="color:#d6336c"><b>●</b> tâm cổ tay W</span></div>
+    <div class="legend"><span style="color:#9466bd"><b>n</b></span><span style="color:#2ca02c"><b>s</b> (hướng đi)</span><span style="color:#d62728"><b>a</b> (trục mỏ hàn)</span><span style="color:#d6336c"><b>●</b> tâm cổ tay W</span><span style="color:#c2255c" id="wGhostKey" hidden><b>▬</b> robot mờ = nghiệm đang xem</span></div>
   </div>
     <section class="card wd" id="weldPanel">
       <h2>Chương trình hàn của GP7</h2>
@@ -1496,13 +1509,48 @@
       <input type="range" id="wSeek" min="0" max="410" value="0" aria-label="Tua khung hình" class="wseek">
       <div class="winfo" id="wInfo"></div>
       <div class="sub">Góc 6 khớp</div>
-      <div class="scroll"><table class="dh wj"><thead><tr><th>Khớp</th><th>θ D-H (°)</th><th>Góc robot (°)</th><th>Giới hạn</th></tr></thead><tbody id="wJoints"></tbody></table></div>
-      <p class="note">Góc robot là số hiện trên tay dạy Yaskawa: L = 90° − θ₂, các khớp khác bằng θ D-H.</p>
+      <div class="scroll"><table class="dh wj"><thead><tr><th>Khớp</th><th>θ D-H (°)</th><th>Góc robot (°)</th><th>q̇ (°/s)</th><th>Giới hạn</th></tr></thead><tbody id="wJoints"></tbody></table></div>
+      <p class="note">Góc robot là số hiện trên tay dạy Yaskawa: L = 90° − θ₂, các khớp khác bằng θ D-H. Cột q̇ là vận tốc khớp lúc đang hàn (mục vận tốc bên dưới).</p>
+      <div class="row" style="margin-top:8px"><button class="btn" id="wCsv" type="button">⬇ Tải bảng góc khớp (CSV)</button></div>
       <div class="sub">Thử xoay riêng một khớp</div>
-      <div class="row"><select class="btn" id="wTestJ" aria-label="Chọn khớp"></select><input type="range" id="wTest" min="-60" max="60" step="5" value="0" aria-label="Góc lệch thêm"><b id="wTestV">0°</b><button class="btn" id="wTestOff" type="button">Bỏ thử</button></div>
+      <div class="row"><select class="btn" id="wTestJ" aria-label="Chọn khớp"></select><input type="range" id="wTest" min="-60" max="60" step="5" value="0" aria-label="Góc lệch thêm"><label class="wnum"><input type="number" id="wTestV" min="-180" max="180" step="1" value="0" aria-label="Góc lệch thêm (độ)">°</label><button class="btn" id="wTestOff" type="button">Bỏ thử</button></div>
       <div class="sub">Kỳ dị (chương 6)</div>
       <p class="note" id="wJac" style="margin-top:0"></p>
-      <div class="row" style="margin-top:8px"><label class="note" style="margin:0"><input type="checkbox" id="wTags" checked> Nhãn khớp</label><label class="note" style="margin:0"><input type="checkbox" id="wAxes" checked> Trục n, s, a và tâm cổ tay W</label></div>
+      <div class="row" style="margin-top:8px"><label class="note" style="margin:0"><input type="checkbox" id="wTags" checked> Nhãn khớp</label><label class="note" style="margin:0"><input type="checkbox" id="wAxes" checked> Trục n, s, a và tâm cổ tay W</label><label class="note" style="margin:0"><input type="checkbox" id="wFade"> Làm mờ robot để nhìn rõ hệ tọa độ</label></div>
+      <p class="note">Hệ tọa độ {0}…{6} gắn theo quy tắc D-H chương 4: <b style="color:var(--x)">x</b> đỏ, <b style="color:var(--y)">y</b> xanh lá, <b style="color:var(--z)">z</b> xanh dương, trục zᵢ là trục quay của khớp i+1. Hệ {4} và {5} trùng gốc tại tâm cổ tay W vì d₅ = 0 và a₄ = a₅ = 0.</p>
+    </section>
+    <section class="card wd" id="wChartCard">
+      <h2>Đồ thị theo thời gian</h2>
+      <div class="row"><select class="btn" id="wChartMode" aria-label="Loại đồ thị"><option value="q">Góc 6 khớp (góc robot, °) theo khung hình</option><option value="qd">Vận tốc khớp q̇ (°/s) khi hàn, theo φ</option></select></div>
+      <canvas id="wChart" class="wchart" aria-label="Đồ thị góc khớp"></canvas>
+      <div class="wleg" id="wChartLeg"></div>
+      <p class="note">Bấm hoặc kéo trên đồ thị để tua robot tới thời điểm đó. Vạch đứng là khung hình đang xem, vùng tô cam là lúc đang hàn.</p>
+    </section>
+    <section class="card wd" id="wSolCard">
+      <h2>8 nghiệm động học ngược (chương 5)</h2>
+      <p class="note" style="margin-top:0">Cùng một vị trí và hướng mỏ hàn, GP7 có tới 8 tư thế khớp. Bấm vào một nghiệm để hiện robot mờ màu hồng ở tư thế đó.</p>
+      <div class="row"><button class="btn primary" id="wSolFind" type="button">Tìm 8 nghiệm tại điểm đang xem</button><button class="btn" id="wSolClear" type="button">Ẩn robot mờ</button></div>
+      <div id="wSolMsg" class="note"></div>
+      <div class="wsols" id="wSols"></div>
+    </section>
+    <section class="card wd" id="wManCard">
+      <h2>Nhập góc khớp (động học thuận, chương 4)</h2>
+      <p class="note" style="margin-top:0">Gõ 6 góc θ D-H (độ) rồi bấm Enter hoặc nút "Đưa robot tới". Ô đỏ là góc vượt giới hạn của GP7.</p>
+      <div class="wman" id="wMan"></div>
+      <div class="row" style="margin-top:8px"><button class="btn primary" id="wManGo" type="button">Đưa robot tới</button><button class="btn" id="wManGet" type="button">Lấy góc hiện tại</button><button class="btn" id="wManOff" type="button">Quay lại đường hàn</button></div>
+      <div id="wManOut"></div>
+    </section>
+    <section class="card wd" id="wVelCard">
+      <h2>Vận tốc khớp khi hàn: q̇ = J⁻¹·v (chương 6)</h2>
+      <div class="row"><label class="wnum">Tốc độ hàn <input type="number" id="wVel" min="1" max="50" step="1" value="8"> mm/s</label></div>
+      <div id="wVelOut" class="note"></div>
+    </section>
+    <section class="card wd" id="wPipeCard">
+      <h2>Đổi kích thước ống</h2>
+      <p class="note" style="margin-top:0">Đổi số rồi chương trình tự tính lại toàn bộ: đường hàn, 8 nghiệm ở mỗi điểm, quỹ đạo, giới hạn khớp.</p>
+      <div class="wpipe" id="wPipe"></div>
+      <div class="row" style="margin-top:8px"><button class="btn" id="wPipeReset" type="button">Về kích thước gốc</button></div>
+      <div id="wPipeMsg" class="wpmsg"></div>
     </section>
     <div class="stage std">
     <canvas id="view" aria-label="Mô hình 3D tay robot"></canvas>
@@ -1517,7 +1565,7 @@
       <h2>Bảng tham số D-H <button class="btn mob-only" id="btnDhEdit" type="button">Sửa a, α, d</button></h2>
       <div class="scroll">
         <table class="dh">
-          <thead><tr><th>Khâu</th><th>aᵢ (m)</th><th>αᵢ (°)</th><th>dᵢ (m)</th><th>θᵢ (biến khớp)</th></tr></thead>
+          <thead><tr><th>Khâu</th><th>aᵢ (m)</th><th>αᵢ (°)</th><th>dᵢ (m)</th><th>θᵢ (°, gõ số hoặc kéo)</th></tr></thead>
           <tbody id="dhBody"></tbody>
         </table>
       </div>
