@@ -395,15 +395,21 @@ $('wManOff').addEventListener('click',()=>{manQ=null;manAnim=null;if(built)show(
 $('wVel').addEventListener('change',()=>{if(built){computeVel();show(cur);}});
 $('wPipeReset').addEventListener('click',()=>{ONG.R=ONG0.R;ONG.r=ONG0.r;ONG.C=ONG0.C.slice();fillPipeInputs();applyPipe();});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-weld]');if(!b)return;e.preventDefault();
-  if(curCh!==7)goChapter(7,{keepScroll:true});if(!built)build();const [k,v]=b.dataset.weld.split(':');
+  if(curCh!==7)goChapter(7,{keepScroll:true});if(!built)build();const [k,v]=b.dataset.weld.split(':');let tgt=null;
   if(k!=='cam'){manQ=null;manAnim=null;}
   if(k==='play'){cur=0;play(true);}else if(k==='phi'){playing=false;clearTest();show(frameOfPhi(+v));}
   else if(k==='cam'){setCam(v);if(v==='weld'&&QD.fr[cur].gd!==3)show(frameOfPhi(30));}
   else if(k==='test'){playing=false;testJ=+v;$('wTestJ').value=v;setTest(40);if(QD.fr[cur].gd!==3)cur=frameOfPhi(60);show(cur);}
-  else if(k==='sols'){playing=false;clearTest();show(frameOfPhi(+(v||0)));findSols();$('wSolCard').scrollIntoView({behavior:'smooth',block:'nearest'});}
-  else if(k==='chart'){$('wChartMode').value=v||'q';drawChart();$('wChartCard').scrollIntoView({behavior:'smooth',block:'nearest'});}
-  showLabOnPhone();});
+  else if(k==='sols'){playing=false;clearTest();show(frameOfPhi(+(v||0)));findSols();tgt='wSolCard';}
+  else if(k==='chart'){$('wChartMode').value=v||'q';drawChart();tgt='wChartCard';}
+  showLabOnPhone();if(tgt)setTimeout(()=>$(tgt).scrollIntoView({behavior:'smooth',block:'start'}),400);});
 window.weldOnChapter=function(n){if(n!==7)return;if(!built)build();else{resizeW();show(cur);}};
 if(typeof curCh!=='undefined'&&curCh===7)window.weldOnChapter(7);
+
+/* đo chiều cao khung 3D đang hiện (và thanh Lý thuyết/Robot 3D trên điện thoại) để thẻ bên dưới cuộn tới không bị khung che */
+(function(){const lab=document.getElementById('lab');if(!lab||!window.ResizeObserver)return;const seg=document.getElementById('seg');
+  const upd=()=>{const st=[...lab.querySelectorAll(':scope>.stage')].find(e=>e.offsetHeight);lab.style.setProperty('--stageH',(st?st.offsetHeight:0)+'px');
+    if(seg)lab.style.setProperty('--segH',(seg.offsetHeight||0)+'px');};
+  const ro=new ResizeObserver(upd);lab.querySelectorAll(':scope>.stage').forEach(e=>ro.observe(e));if(seg)ro.observe(seg);upd();})();
 })();
 

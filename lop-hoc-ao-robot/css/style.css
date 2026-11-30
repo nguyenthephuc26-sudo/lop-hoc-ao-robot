@@ -261,9 +261,9 @@ header.top,.chapnav{min-width:0;max-width:100%}
 /* ---- chương 7: đồ án robot hàn ống ---- */
 .lab.weld>.std{display:none}
 .lab:not(.weld)>.wd{display:none}
-#viewW{width:100%;height:min(52vh,470px);display:block;touch-action:none}
+#viewW{width:100%;height:min(48vh,450px);display:block;touch-action:none}
 @media (max-width:960px){#viewW{height:380px}}
-@media (max-width:760px){#viewW{height:min(52vh,430px)}}
+
 .wcut{position:absolute;left:8px;bottom:34px;margin:0;width:150px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 4px 2px;opacity:.94;pointer-events:none}
 .wcut svg{display:block;width:100%;height:auto}
 .wcut figcaption{font:600 10.5px var(--f-ui);color:var(--muted);text-align:center}
@@ -327,3 +327,8 @@ header.top,.chapnav{min-width:0;max-width:100%}
 .wpmsg.warn{background:rgba(217,72,15,.1);border-left:4px solid #d9480f}
 .wpmsg.bad{background:rgba(224,49,49,.1);border-left:4px solid var(--bad)}
 @media (max-width:520px){.wman{grid-template-columns:repeat(2,minmax(0,1fr))}.wpipe label{grid-template-columns:1fr 72px}.wpipe label span{grid-column:1/-1}.wman input,.wnum input,.wpipe input[type=number],.theta input.thn{font-size:16px}}
+/* khung robot 3D đứng yên ở trên, các bảng bên dưới cuộn qua (chương 4–7) */
+.lab>.stage{position:sticky;top:0;z-index:6;box-shadow:0 10px 18px -12px rgba(0,0,0,.5)}
+.lab>.card{scroll-margin-top:calc(var(--stageH,0px) + 14px)}
+@media (max-width:960px){.lab>.stage{top:6px}}
+@media (max-width:760px){.lab>.stage{top:var(--segH,60px)}.lab>.card{scroll-margin-top:calc(var(--stageH,0px) + var(--segH,60px) + 14px)}.lab #view,#viewW{height:min(40vh,360px)}}
