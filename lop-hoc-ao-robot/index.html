@@ -1009,6 +1009,7 @@
     <p class="eq">|a₂ − a₃| ≤ ρ ≤ a₂ + a₃   ⇔   0,1 ≤ ρ ≤ 0,7 m</p>
     <p>WS₁ là một <b>vỏ cầu</b> tâm ở vai, bán kính trong 0,1 m, bán kính ngoài 0,7 m (chưa tính giới hạn góc khớp và sàn). Điểm (1; 1; 1) có ρ = √(1 + 1 + 0,49) = 1,58 &gt; 0,7 nên vô nghiệm.</p>
   </div>
+  <div class="tries"><button class="try" type="button" data-cube="0.35,0.25,0.55">▶ Xem vỏ cầu này trong 3D, kéo khối vuông đích để thử</button></div>
 
   <h3>5.4 Hai cách giải</h3>
   <div class="two">
@@ -1125,6 +1126,7 @@
     <button class="try" data-ik="0.3,0.2,0.5">▶ Thử Ví dụ 5.4: p = (0,3; 0,2; 0,5)</button>
     <button class="try" data-ik="0.5,0,0.3">▶ Thử Ví dụ 5.5: p = (0,5; 0; 0,3)</button>
     <button class="try" data-ik="1,1,1">▶ Thử điểm ngoài vùng làm việc (1; 1; 1)</button>
+    <button class="try" type="button" data-cube="">▶ Tự kéo khối vuông đích rồi cho cánh tay tới</button>
   </div>
 
   <h3>5.8 Robot 6 bậc: tách cổ tay</h3>
@@ -1593,6 +1595,12 @@
         <button class="btn" id="btnRand">Điểm ngẫu nhiên</button>
         <button class="btn" id="btnFromFK">Lấy vị trí đầu tay hiện tại</button>
       </div>
+      <div class="cube-box">
+        <div class="row"><button class="btn" id="btnCube" type="button" aria-pressed="false">🎯 Khối vuông kéo thả</button><button class="btn primary" id="btnCubeGo" type="button" hidden>▶ Đưa cánh tay tới khối vuông</button></div>
+        <p class="note cube-help" id="cubeHelp" hidden>Kéo các mũi tên đỏ (x), xanh lá (y), xanh dương (z) trên khối vuông để di chuyển nó, hoặc gõ số vào 3 ô p ở trên. Khối xanh là với tới được, khối đỏ là ngoài vùng làm việc.</p>
+        <div class="row" style="margin-top:6px"><label class="note" id="cubeWsL" hidden style="margin:0"><input type="checkbox" id="cubeWs" checked> Hiện vùng làm việc (vỏ cầu)</label><label class="note" id="cubeFollowL" hidden style="margin:0"><input type="checkbox" id="cubeFollow"> Tay chạy theo khi kéo</label></div>
+        <div id="cubeInfo" class="cube-info" hidden></div>
+      </div>
       <div id="ikMsg"></div>
       <div class="sols" id="sols"></div>
       <ol class="steps" id="steps"></ol>
@@ -1651,6 +1659,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TransformControls.js"></script>
 <script src="data/corpus.js"></script>
 <script src="js/01-dong-hoc.js"></script>
 <script src="js/02-mo-hinh-3d.js"></script>
