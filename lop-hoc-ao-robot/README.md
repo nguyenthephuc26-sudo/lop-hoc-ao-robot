@@ -1,6 +1,6 @@
 # Lớp học ảo Robot
 
-Sách bài giảng tương tác cho môn Kỹ thuật Robot (bài giảng TS. Nguyễn Hoàng Giáp). Menu có 6 chương. Chương 1–3 là lý thuyết. Chương 4–6 có lý thuyết bên trái, tay máy 3 khớp dạng người (RRR) 3D và bảng điều khiển bên phải. Trong lý thuyết có các nút "▶ Thử" để robot chạy đúng ví dụ đang đọc.
+Sách bài giảng tương tác cho môn Kỹ thuật Robot (bài giảng TS. Nguyễn Hoàng Giáp). Menu có 7 chương. Chương 1–3 là lý thuyết. Chương 4–6 có lý thuyết bên trái, tay máy 3 khớp dạng người (RRR) 3D và bảng điều khiển bên phải. Chương 7 là đồ án: robot Yaskawa GP7 6 khớp hàn mối nối ống chữ T, mô phỏng 3D. Trong lý thuyết có các nút "▶ Thử" để robot chạy đúng ví dụ đang đọc.
 
 - **Chương 1 – Giới thiệu robot công nghiệp:** định nghĩa, lịch sử, số liệu thị trường, bộ phận tay máy, bậc tự do, không gian làm việc, 5 kiểu cấu hình, robot di động, đọc bảng thông số Motoman GP7. 6 ví dụ.
 - **Chương 2 – Các thành phần của robot:** dòng công suất, bộ truyền (bánh răng, vít me, đai, harmonic drive), tỉ số truyền tối ưu, động cơ khí nén, thủy lực, điện, độ chính xác và độ lặp lại, encoder, cảm biến lực, khoảng cách, thị giác. 11 ví dụ tính.
@@ -8,7 +8,8 @@ Sách bài giảng tương tác cho môn Kỹ thuật Robot (bài giảng TS. Ng
 - **Chương 4 – Động học thuận:** khâu, khớp, bốn tham số D-H, quy tắc gán hệ, ma trận D-H, quy trình 6 bước, rồi làm trọn tay phẳng 3 khâu, tay dạng người, SCARA, tay cầu, tay trụ, cổ tay cầu. 7 ví dụ tính số, hình từ slide. Bên phải: ⁰A₁, ¹A₂, ²A₃ và ⁰T₃ cập nhật ngay khi kéo slider.
 - **Chương 5 – Động học ngược:** số nghiệm, vùng làm việc WS₁/WS₂, atan2 và hai "chiêu", tay phẳng 3 khâu (đại số và hình học), tay dạng người 4 nghiệm, tách cổ tay cho robot 6 bậc, giải ngược cổ tay cầu. 6 ví dụ, ghi rõ lỗi in trong slide. Bên phải: nhập điểm đích p, tìm đủ 4 nghiệm, cánh tay chạy tới nghiệm được chọn.
 - **Chương 6 – Động học vi phân:** trực giác v = ω × r, cột Jacobian cho khớp quay và tịnh tiến, quy trình tính J, Jacobian tay phẳng và tay dạng người có tính số, kỳ dị biên và kỳ dị trong, tách kỳ dị cổ tay. 6 ví dụ. Bên phải: Jacobian hình học J(q) 6×3, det(J_P), điểm kỳ dị khuỷu và vai, mũi tên vận tốc đầu tay, elipxoit vận tốc, bài toán ngược q̇ = J_P⁻¹·v.
-- **Trợ lý chat (nút tròn ở góc màn hình):** trả lời thẳng 112 câu hỏi soạn từ slide chương 1–6 (gõ "danh sách câu hỏi" để chọn theo chương), ra lệnh cho cánh tay bằng tiếng Việt. Câu hỏi ngoài danh sách thì tìm trong bài giảng.
+- **Chương 7 – Đồ án: Robot hàn mối nối ống chữ T:** đề bài (ống Ø200 và Ø100, đường hàn yên ngựa), cách giải 4 bước (điểm hàn P theo φ, hướng mỏ hàn R = [n s a], động học ngược 8 nghiệm của GP7, quỹ đạo 5 giai đoạn), kiến thức lấy từ từng chương 1–6 có liên kết nhảy về chương, kết quả kiểm chứng. Bên phải: GP7 3D chạy dọc đường hàn, vết hàn hiện dần, 7 góc nhìn (có góc cận mối hàn bám mỏ hàn), mặt cắt góc mỏ hàn, bảng góc 6 khớp S L U R B T so với giới hạn, thử xoay riêng một khớp, det J và sin θ₅ (kỳ dị). Toán viết lại đúng các hàm MATLAB của đồ án, kết quả trùng tới 2·10⁻¹⁵ rad.
+- **Trợ lý chat (nút tròn ở góc màn hình):** trả lời thẳng 118 câu hỏi soạn từ slide chương 1–6 và đồ án chương 7 (gõ "danh sách câu hỏi" để chọn theo chương), ra lệnh cho cánh tay bằng tiếng Việt. Câu hỏi ngoài danh sách thì tìm trong bài giảng.
 
 ## Cách chạy
 
@@ -20,9 +21,9 @@ Sách bài giảng tương tác cho môn Kỹ thuật Robot (bài giảng TS. Ng
 
 ```
 lop-hoc-ao-robot/
-├── index.html                    Giao diện: menu chương, nội dung lý thuyết 6 chương, khung 3D, bảng điều khiển, khung chat
+├── index.html                    Giao diện: menu chương, nội dung 7 chương, khung 3D, bảng điều khiển, khung chat
 ├── css/style.css                 Màu sắc, bố cục (có giao diện sáng/tối, chạy được trên điện thoại)
-├── img/                          78 hình minh họa chương 1–6, lấy từ slide của thầy (bấm vào hình để phóng to)
+├── img/                          80 hình minh họa: chương 1–6 lấy từ slide của thầy, 2 hình đồ án chương 7 (bấm vào hình để phóng to)
 ├── data/corpus.js                Bài giảng chương 1–5 đã cắt thành 235 đoạn (tạo tự động)
 ├── js/
 │   ├── 01-dong-hoc.js            Lõi toán: ma trận D-H Aᵢ, nhân ra ⁰T₃ (Ch.3, Ch.4)
@@ -30,16 +31,17 @@ lop-hoc-ao-robot/
 │   ├── 03-bang-dh-va-ma-tran.js  Bảng D-H, slider, hiển thị ma trận, chuyển động mượt
 │   ├── 04-dong-hoc-nguoc.js      Động học ngược 4 nghiệm (Ch.5)
 │   ├── 05-jacobian.js            Jacobian, điểm kỳ dị, vận tốc, elipxoit (Ch.6)
-│   ├── 06-tro-ly-kien-thuc.js    112 câu hỏi soạn sẵn, chia theo chương
+│   ├── 06-tro-ly-kien-thuc.js    118 câu hỏi soạn sẵn, chia theo chương 1–7
 │   ├── 07-tim-trong-bai-giang.js Tìm kiếm trong bài giảng (thuật toán BM25)
 │   ├── 08-tro-ly-chat.js         Hiểu câu lệnh tiếng Việt, chọn câu trả lời phù hợp
 │   ├── 09-sach-bai-giang.js      Chuyển chương, nút "▶ Thử", nút trợ lý nổi
-│   └── 10-khoi-dong.js           Gắn sự kiện cho nút và khởi động ứng dụng
+│   ├── 10-khoi-dong.js           Gắn sự kiện cho nút và khởi động ứng dụng
+│   └── 11-han-ong.js             Chương 7: đường hàn, động học thuận/ngược GP7, quỹ đạo, cảnh 3D hàn ống
 ├── tools/build_corpus.py         Script Python tạo data/corpus.js từ các file PDF bài giảng
 └── tools/split_package.py        Script Python tách bản một file thành bộ code nhiều file này
 ```
 
-Mở `index.html#chuong-5` để vào thẳng chương 5. Các file trong `js/` được nạp theo thứ tự số và dùng chung biến với nhau, nên khi thêm file mới thì đặt số phù hợp và khai báo trong `index.html`.
+Mở `index.html#chuong-5` để vào thẳng chương 5, `index.html#chuong-7` để vào thẳng đồ án. Các file trong `js/` được nạp theo thứ tự số và dùng chung biến với nhau, nên khi thêm file mới thì đặt số phù hợp và khai báo trong `index.html`.
 
 ## Quy ước toán học
 
@@ -88,9 +90,19 @@ Mỗi nghiệm đều được thay ngược vào động học thuận để ki
 | `khớp 2 thêm 30 độ` | Xoay riêng một khớp |
 | `tính ⁰T₃`, `ma trận A2` | Xem ma trận ở tư thế hiện tại |
 | `bảng D-H là gì`, `RPY là gì` | Trả lời thẳng từ bộ câu hỏi soạn sẵn |
-| `danh sách câu hỏi` | Xem cả 38 câu hỏi, bấm để hỏi |
+| `danh sách câu hỏi` | Chọn chương rồi xem câu hỏi, bấm để hỏi |
+| `đường hàn yên ngựa tính thế nào` | Câu hỏi về đồ án chương 7 |
 | `tính jacobian`, `điểm kỳ dị là gì` | Jacobian ở tư thế hiện tại, giải thích kỳ dị |
 | `tìm backlash` | Tìm thẳng trong bài giảng |
+
+## Đồ án chương 7: robot GP7 hàn ống chữ T
+
+Bảng D-H GP7 (mm): a = (40, 445, 40, 0, 0, 0), α = (90°, 0, 90°, −90°, 90°, 0), d = (330, 0, 0, 440, 0, 80), mỏ hàn 150 mm. Góc robot: L = 90° − θ₂, các trục khác bằng θ D-H.
+
+- Đường hàn: x = r·cos φ, y = r·sin φ, z = √(R² − r²·sin²φ), R = 100 mm, r = 50 mm, tâm mối nối C = (500; 0; 100) mm.
+- Hướng mỏ hàn: a = −(n₁ + n₂)/|n₁ + n₂|, s = dP/dφ chuẩn hóa, n = s × a, R = [n s a].
+- Động học ngược: p_W = P − (d₆ + 150)·a; θ₁ = atan2 (2 cách); θ₃ định lý cos với L₃ = √(a₃² + d₄²) = 441,8 mm, β = 84,81°, ψ = θ₃ − β (2 cách); θ₂ Cramer; θ₄ θ₅ θ₆ từ ³R₆ = (⁰R₃)ᵀ·R (2 cách) → 8 nghiệm, chọn nghiệm gần tư thế trước.
+- Quỹ đạo: tư thế gốc → tiến 60 mm theo a → 241 điểm hàn → rút ra → về gốc (411 khung hình). Sai số FK lớn nhất 4,9·10⁻¹³ mm, cả 6 khớp trong giới hạn.
 
 ## Công nghệ
 

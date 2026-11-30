@@ -1,4 +1,4 @@
-/* Gắn sự kiện cho nút và khởi động ứng dụng. File này phải nạp cuối cùng. */
+/* Gắn sự kiện cho nút và khởi động ứng dụng. */
 
 /* ---------- sự kiện ---------- */
 let curTab='none';
@@ -22,4 +22,4 @@ new MutationObserver(applyTheme).observe(document.documentElement,{attributes:tr
 
 
 initJac();buildTable();applyTheme();renderMats();
-const hm=location.hash.match(/^#chuong-([1-6])$/);goChapter(hm?hm[1]:1);update();
+const hm=location.hash.match(/^#chuong-([1-7])$/);goChapter(hm?hm[1]:1);update();

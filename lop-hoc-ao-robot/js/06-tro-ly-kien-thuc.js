@@ -1,4 +1,4 @@
-/* Trợ lý chat: chuẩn hóa câu hỏi tiếng Việt, đọc số, và bộ 38 câu hỏi hay gặp chương 1–6 kèm câu trả lời. */
+/* Trợ lý chat: chuẩn hóa câu hỏi tiếng Việt, đọc số, và bộ câu hỏi hay gặp chương 1–7 kèm câu trả lời. */
 
 /* ================= TRỢ LÝ CHAT (Cách A: chạy hoàn toàn trong trình duyệt) ================= */
 function norm(t){return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/\s+/g,' ').trim();}
@@ -241,6 +241,18 @@ const KB=[
  {c:6,q:'Thuật toán resolved-rate là gì?',k:['resolved rate','resolved-rate','dieu khien van toc','j nghich dao','di thang theo v'],
   a:'Muốn đầu tay chạy với vận tốc v thì ở mỗi bước nhỏ tính <b>q̇ = J⁻¹·v</b> rồi cập nhật q ← q + q̇·Δt. Đây là gốc của cách giải động học ngược dạng số. Gần kỳ dị q̇ rất lớn nên phải dừng hoặc giới hạn. Thử nút "Cho đầu tay đi thẳng theo v" ở bảng Chương 6.'},
  {c:6,q:'Vận tốc dài và vận tốc góc của đầu tay khác nhau thế nào?',k:['van toc dai','van toc goc','omega','p cham','linear velocity','angular velocity'],
-  a:'<b>Vận tốc dài ṗ_e</b> (m/s): gốc hệ đầu tay chạy nhanh cỡ nào, hướng nào; cho bởi J_P·q̇. <b>Vận tốc góc ω_e</b> (rad/s): hệ đầu tay đang xoay quanh trục nào, nhanh cỡ nào; cho bởi J_O·q̇. Ví dụ chỉ quay khớp 1 của tay phẳng: ω_z = θ̇₁ và đầu tay chạy vuông góc với đường nối gốc → đầu tay.'}
+  a:'<b>Vận tốc dài ṗ_e</b> (m/s): gốc hệ đầu tay chạy nhanh cỡ nào, hướng nào; cho bởi J_P·q̇. <b>Vận tốc góc ω_e</b> (rad/s): hệ đầu tay đang xoay quanh trục nào, nhanh cỡ nào; cho bởi J_O·q̇. Ví dụ chỉ quay khớp 1 của tay phẳng: ω_z = θ̇₁ và đầu tay chạy vuông góc với đường nối gốc → đầu tay.'},
+ {c:7,q:'Đồ án mô phỏng robot hàn ống làm gì?',k:['do an','han ong','mo phong han','ong chu t','robot han','gp7 han'],
+  a:'Robot <b>Yaskawa GP7</b> (6 khớp quay) hàn kín một vòng quanh mối nối hai ống vuông góc: ống lớn Ø200 nằm ngang, ống nhỏ Ø100 dựng đứng. Giải theo 4 bước: (1) tính điểm hàn P theo góc φ, (2) tính hướng mỏ hàn R = [n s a], (3) động học ngược ra 6 góc khớp, (4) lập quỹ đạo 5 giai đoạn và kiểm chứng. Mở <b>Chương 7</b> rồi bấm ▶ Chạy để xem.'},
+ {c:7,q:'Đường hàn yên ngựa tính thế nào?',k:['yen ngua','duong han','saddle','diem han','phuong trinh duong han'],
+  a:'Nhìn từ trên xuống, đường hàn là vòng tròn bán kính r nên <b>x = r·cos φ, y = r·sin φ</b>. Nhìn dọc ống lớn, điểm hàn nằm trên mặt ống bán kính R nên theo Pytago <b>z = √(R² − r²·sin²φ)</b>. Với R = 100, r = 50 mm: φ = 0° thì z = 100 mm (cao nhất), φ = 90° thì z = 86,6 mm (thấp nhất).'},
+ {c:7,q:'Hướng mỏ hàn được chọn thế nào?',k:['huong mo han','truc mo han','mo han','phap tuyen','n1 n2','goc mo han'],
+  a:'Tại điểm hàn lấy hai pháp tuyến: n₁ = (0; y; z)/R của ống lớn và n₂ = (x; y; 0)/r của ống nhỏ. Trục mỏ hàn <b>a = −(n₁ + n₂)/|n₁ + n₂|</b> chĩa vào giữa góc hai mặt ống. s là hướng đi dọc đường hàn (đạo hàm dP/dφ), n = s × a. Ghép thành <b>R = [n s a]</b> và T = [R P; 0 1] như chương 3.'},
+ {c:7,q:'Vì sao robot 6 khớp GP7 có 8 nghiệm động học ngược?',k:['8 nghiem','tam nghiem','nghiem gp7','nghiem robot 6','chon nghiem'],
+  a:'θ₁ có 2 cách (quay về phía điểm hoặc với qua đầu), θ₃ có 2 cách (khuỷu trên, khuỷu dưới), cổ tay cầu có 2 cách (θ₅ dương hoặc âm): <b>2 × 2 × 2 = 8</b>. Khi chạy đường hàn, ở mỗi điểm chọn nghiệm <b>gần tư thế trước nhất</b> để robot đi liền mạch, không lật tư thế giữa chừng.'},
+ {c:7,q:'L3 và beta trong động học ngược GP7 là gì?',k:['l3','beta','lech khuyu','a3 d4','441','84,81'],
+  a:'GP7 có đoạn lệch khuỷu a₃ = 40 mm vuông góc với cánh tay trên d₄ = 440 mm. Gộp hai đoạn thành một đoạn thẳng <b>L₃ = √(40² + 440²) = 441,8 mm</b>, lệch góc <b>β = atan2(440, 40) = 84,81°</b>. Khi đó dùng nguyên công thức tay dạng người của slide chương 5 với ψ = θ₃ − β.'},
+ {c:7,q:'Làm sao biết mô phỏng hàn ống tính đúng?',k:['kiem chung','sai so mo phong','dung khong','kiem tra mo phong','fk ik'],
+  a:'Ở mọi khung hình, thay 6 góc khớp tìm được ngược vào <b>động học thuận</b> rồi so với điểm hàn mong muốn: sai số lớn nhất 4,9·10⁻¹³ mm. Cả 6 khớp nằm trong giới hạn catalog, det J không về 0 nên không gặp kỳ dị. Bản web cho ra góc khớp trùng bản MATLAB của đồ án tới 2·10⁻¹⁵ rad.'}
 ];
 

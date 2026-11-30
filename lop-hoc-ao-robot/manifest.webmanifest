@@ -1,7 +1,7 @@
 {
   "name": "Lớp học ảo Robot",
   "short_name": "Robot ảo",
-  "description": "Bài giảng Kỹ thuật Robot chương 1–6 với cánh tay robot 3D và trợ lý chat",
+  "description": "Bài giảng Kỹ thuật Robot chương 1–6 và đồ án robot hàn ống (chương 7) với robot 3D và trợ lý chat",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",

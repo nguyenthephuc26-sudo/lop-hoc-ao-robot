@@ -1,18 +1,20 @@
-/* Sách bài giảng: chuyển chương 1–6, hiện robot ở chương 4–6, nút "Thử trên robot", nút trợ lý nổi,
+/* Sách bài giảng: chuyển chương 1–7, hiện robot ở chương 4–7, nút "Thử trên robot", nút trợ lý nổi,
    hình kéo thả ánh xạ ở Chương 3 và phóng to hình minh họa. */
 
 /* ---------- sách bài giảng: chuyển chương, nút "Thử trên robot", trợ lý nổi ---------- */
-const LAB_CH={4:'fk',5:'ik',6:'jac'};
+const LAB_CH={4:'fk',5:'ik',6:'jac',7:'weld'};
 let curCh=0;
 function renderMats(){document.querySelectorAll('.m[data-m]').forEach(el=>{const rows=el.dataset.m.split(';').map(r=>r.split(','));const t=el.dataset.t;
   el.classList.add('mat');el.innerHTML=(el.dataset.lbl?`<div class="lbl">${el.dataset.lbl}</div>`:'')+'<table>'+rows.map((r,i)=>'<tr>'+r.map((c,j)=>`<td class="${t?(i<3&&j<3?'r':(i<3&&j===3?'p':'')):'r'}">${c}</td>`).join('')+'</tr>').join('')+'</table>';});}
-function goChapter(n,opt){n=Math.min(6,Math.max(1,+n||1));const keep=opt&&opt.keepScroll;curCh=n;curTab=LAB_CH[n]||'none';
+function goChapter(n,opt){n=Math.min(7,Math.max(1,+n||1));const keep=opt&&opt.keepScroll;curCh=n;curTab=LAB_CH[n]||'none';
   document.querySelectorAll('.chapnav button').forEach(b=>b.setAttribute('aria-current',+b.dataset.ch===n?'page':'false'));
   document.querySelectorAll('.lesson').forEach(a=>a.hidden=a.id!=='les'+n);
   const lab=!!LAB_CH[n];document.getElementById('lab').hidden=!lab;document.getElementById('book').classList.toggle('with-lab',lab);
   document.getElementById('fkPanel').hidden=curTab!=='fk';document.getElementById('ikPanel').hidden=curTab!=='ik';document.getElementById('jacPanel').hidden=curTab!=='jac';
+  document.getElementById('lab').classList.toggle('weld',curTab==='weld');
   target.visible=curTab==='ik'&&sols.length>0;
   document.getElementById('seg').classList.toggle('on',lab);if(!keep){setMode('read',true);readY=0;}if(lab){resize();update();}
+  if(window.weldOnChapter)window.weldOnChapter(n);
   if(!keep)window.scrollTo(0,0);
   if(location.hash!=='#chuong-'+n){try{history.replaceState(null,'','#chuong-'+n);}catch(e){}}
 }
@@ -27,7 +29,7 @@ function showLabOnPhone(){if(isMob())setMode('lab');else if(matchMedia('(max-wid
 document.getElementById('btnDhEdit').addEventListener('click',e=>{const c=document.getElementById('dhCard');c.classList.toggle('edit');e.target.textContent=c.classList.contains('edit')?'Ẩn a, α, d':'Sửa a, α, d';});
 function needLab(n){if(curTab!==LAB_CH[n])goChapter(n,{keepScroll:true});}
 document.querySelectorAll('.chapnav button').forEach(b=>b.addEventListener('click',()=>{goChapter(b.dataset.ch);labChanged=false;}));
-window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#chuong-([1-6])$/);if(m&&+m[1]!==curCh)goChapter(m[1]);});
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#chuong-([1-7])$/);if(m&&+m[1]!==curCh)goChapter(m[1]);});
 document.addEventListener('click',e=>{const b=e.target.closest('.try,.ask');if(!b)return;
   if(b.classList.contains('ask')){openChat();send(b.dataset.text||b.textContent);return;}
   if(b.dataset.preset){if(!LAB_CH[curCh])goChapter(4,{keepScroll:true});loadPreset(b.dataset.preset);showLabOnPhone();return;}

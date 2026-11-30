@@ -26,6 +26,7 @@
       <button type="button" data-ch="4" aria-current="false"><span class="num">4</span><span class="sh">ĐH thuận</span><span class="nm">Động học thuận</span><span class="bot" title="Có robot 3D">3D</span></button>
       <button type="button" data-ch="5" aria-current="false"><span class="num">5</span><span class="sh">ĐH ngược</span><span class="nm">Động học ngược</span><span class="bot" title="Có robot 3D">3D</span></button>
       <button type="button" data-ch="6" aria-current="false"><span class="num">6</span><span class="sh">Jacobian</span><span class="nm">Jacobian</span><span class="bot" title="Có robot 3D">3D</span></button>
+      <button type="button" data-ch="7" aria-current="false"><span class="num">7</span><span class="sh">Đồ án</span><span class="nm">Đồ án: Robot hàn ống</span><span class="bot" title="Có robot 3D">3D</span></button>
   </nav>
 </header>
 
@@ -1348,9 +1349,162 @@
   </div>
 </article>
 
+<article class="lesson" id="les7" hidden>
+  <p class="eyebrow">Chương 7 · Đồ án mô phỏng</p>
+  <h2>Robot hàn mối nối ống chữ T</h2>
+  <p class="lead">Chương cuối là phần <b>áp dụng</b>: dùng kiến thức chương 1–6 để cho robot công nghiệp thật <b>Yaskawa MOTOMAN-GP7</b> hàn kín một vòng quanh chỗ hai ống thép cắm vuông góc vào nhau. Bên cạnh là bản mô phỏng 3D chạy đúng các công thức trong chương này. Bấm <b>▶ Chạy</b> để xem robot hàn.</p>
+
+  <div class="tries"><button class="try" type="button" data-weld="play">▶ Xem robot hàn trọn một vòng</button><button class="try" type="button" data-weld="cam:weld">▶ Nhìn cận mối hàn (camera bám mỏ hàn)</button></div>
+
+  <div class="note"><b>Lộ trình chương:</b> 7.1 đề bài → 7.2 cách giải 4 bước → 7.3 dùng bản mô phỏng → 7.4 kiến thức lấy từ từng chương → 7.5 kết quả và kiểm chứng.</div>
+
+  <h3>7.1 Đề bài</h3>
+  <p>Trong nhà máy kết cấu thép, đường ống, khung xe, rất hay gặp mối nối <b>ống chữ T</b>: một ống nhỏ cắm vuông góc lên một ống lớn. Đường hàn chạy vòng quanh chân ống nhỏ nhưng <b>không nằm trên mặt phẳng</b>. Nó cong lên xuống theo mặt ống lớn như một cái yên ngựa, nên người thợ gọi là đường hàn <b>yên ngựa</b> (saddle). Hàn tay rất khó vì vừa phải đi theo đường cong 3D, vừa phải xoay mỏ hàn liên tục cho đúng góc. Đây là việc hợp với robot 6 bậc tự do.</p>
+  <figure class="fig pic"><img src="img/c7-duong-han.webp" width="1040" height="403" alt="Ống lớn nằm ngang, ống nhỏ dựng đứng và đường hàn yên ngựa màu đỏ"><figcaption>Ống lớn nằm ngang dọc trục x, ống nhỏ dựng đứng dọc trục z. Đường hàn (đỏ) là giao tuyến của hai mặt ống.</figcaption></figure>
+  <p><b>Yêu cầu bài toán:</b> robot phải đưa đầu mỏ hàn đi hết một vòng đường hàn, luôn chĩa vào đúng góc giữa hai ống, và không khớp nào vượt giới hạn quay của robot.</p>
+  <div class="tbl"><table>
+    <tr><th>Thông số</th><th>Giá trị</th></tr>
+    <tr><td>Ống lớn (nằm ngang)</td><td>Ø200 mm, bán kính R = 100 mm, dài 400 mm</td></tr>
+    <tr><td>Ống nhỏ (dựng đứng)</td><td>Ø100 mm, bán kính r = 50 mm</td></tr>
+    <tr><td>Vị trí mối nối</td><td>giao hai trục ống tại C = (500; 0; 100) mm trong hệ đế robot</td></tr>
+    <tr><td>Robot</td><td>Yaskawa MOTOMAN-GP7: 6 khớp quay, tầm với 927 mm, tải 7 kg, lặp lại ±0,03 mm</td></tr>
+    <tr><td>Dụng cụ</td><td>mỏ hàn thẳng dài 150 mm gắn ở mặt bích</td></tr>
+  </table></div>
+
+  <h3>7.2 Cách giải: 4 bước</h3>
+  <ol class="wflow">
+    <li><b>Bước 1</b>Tính vị trí điểm hàn P theo góc φ</li>
+    <li><b>Bước 2</b>Tính hướng mỏ hàn R = [n s a]</li>
+    <li><b>Bước 3</b>Động học ngược: từ T tìm 6 góc khớp</li>
+    <li><b>Bước 4</b>Lập quỹ đạo, chạy và kiểm chứng</li>
+  </ol>
+
+  <h4>Bước 1: vị trí điểm hàn</h4>
+  <p>Đặt một hệ tọa độ ở tâm mối nối. Nhìn từ trên xuống, đường hàn là vòng tròn bán kính r, nên x và y viết theo góc φ (chạy từ 0° đến 360°). Nhìn dọc ống lớn, điểm hàn nằm trên vòng tròn bán kính R, Pytago cho ra z:</p>
+  <p class="eq">x = r·cos φ<br>y = r·sin φ<br>z = √(R² − r²·sin²φ)</p>
+  <div class="ex"><p class="ex-t">Ví dụ 7.1: hai điểm đặc biệt</p>
+    <p>φ = 0°: P = (50; 0; 100) mm, đây là điểm <b>cao nhất</b> của đường hàn (đỉnh ống lớn).<br>φ = 90°: P = (0; 50; √(100² − 50²)) = (0; 50; 86,6) mm, điểm <b>thấp nhất</b>, nằm ở sườn ống lớn.<br>Cộng tâm mối nối C = (500; 0; 100) để đổi sang hệ đế robot.</p>
+    <div class="tries"><button class="try" type="button" data-weld="phi:0">▶ Xem robot tại φ = 0°</button><button class="try" type="button" data-weld="phi:90">▶ Xem robot tại φ = 90°</button></div>
+  </div>
+
+  <h4>Bước 2: hướng mỏ hàn</h4>
+  <p>Tại điểm P có hai pháp tuyến: <b>n₁</b> vuông góc mặt ống lớn và <b>n₂</b> vuông góc mặt ống nhỏ. Mỏ hàn phải chĩa vào giữa góc tạo bởi hai mặt, nên lấy trục mỏ hàn ngược với tổng hai pháp tuyến:</p>
+  <p class="eq">n₁ = (0; y; z)/R,  n₂ = (x; y; 0)/r<br>a = −(n₁ + n₂) / |n₁ + n₂|  → trục mỏ hàn, chĩa vào mối hàn<br>s = t / |t|, t = dP/dφ  → hướng đi dọc đường hàn<br>n = s × a  → trục còn lại (quy tắc bàn tay phải)</p>
+  <figure class="fig pic"><img src="img/c7-huong-mo-han.webp" width="1040" height="429" alt="Mặt cắt tại mối hàn và hướng mỏ hàn đi một vòng"><figcaption>Trái: ở φ = 0° hai mặt vuông góc, mỏ hàn nghiêng 45° với mỗi mặt. Phải: đi một vòng, hướng mỏ hàn đổi liên tục.</figcaption></figure>
+  <p>Ghép ba vectơ thành ma trận quay và thêm vị trí, ta được <b>đúng ma trận thuần nhất của chương 3</b> mà robot cần đạt:</p>
+  <p class="eq">T = [ n s a P ; 0 0 0 1 ]  (ma trận 4×4: 3 cột hướng, 1 cột vị trí)</p>
+  <p>Khung nhỏ góc dưới mô phỏng là <b>mặt cắt tại mối hàn</b>: ống lớn màu xanh, ống nhỏ màu vàng, thanh xám là mỏ hàn, hai số là góc nghiêng của mỏ hàn với từng ống. Ở sườn ống (φ = 90°), góc giữa hai mặt mở rộng hơn 90° và mỏ hàn vẫn nằm đúng giữa.</p>
+  <div class="tries"><button class="try" type="button" data-weld="cam:weld">▶ Bật góc nhìn cận mối hàn</button></div>
+
+  <h4>Bước 3: động học ngược của GP7</h4>
+  <p>Có T rồi, phải tìm 6 góc khớp θ₁…θ₆. GP7 có <b>cổ tay cầu</b> (3 trục cuối cắt nhau tại một điểm W), nên tách được thành hai bài nhỏ đúng như slide chương 5:</p>
+  <ol>
+    <li><b>Lùi về tâm cổ tay:</b> p<sub>W</sub> = P − (d₆ + 150 mm)·a. Ba khớp đầu quyết định W, ba khớp cuối chỉ xoay hướng.</li>
+    <li><b>θ₁</b> = atan2(p<sub>Wy</sub>, p<sub>Wx</sub>) hoặc cộng thêm 180° (quay về phía điểm hoặc với qua đầu).</li>
+    <li><b>θ₃</b> bằng định lý cos. GP7 có đoạn lệch khuỷu a₃ = 40 mm vuông góc với cánh tay trên d₄ = 440 mm, nên gộp thành một đoạn thẳng L₃ = √(40² + 440²) = 441,8 mm lệch góc β = atan2(440, 40) = 84,81°. Khi đó công thức slide dùng được nguyên vẹn với ψ = θ₃ − β, có hai nghiệm khuỷu trên, khuỷu dưới.</li>
+    <li><b>θ₂</b> bằng quy tắc Cramer (slide chương 5 trang 12), đo từ vai: ρ = khoảng cách ngang − a₁, h = p<sub>Wz</sub> − d₁.</li>
+    <li><b>θ₄, θ₅, θ₆</b> từ ³R₆ = (⁰R₃)ᵀ·R của cổ tay cầu, có hai nghiệm θ₅ dương hoặc âm.</li>
+  </ol>
+  <p>Tổng cộng <b>2 × 2 × 2 = 8 nghiệm</b> cho cùng một vị trí mỏ hàn. Ở mỗi điểm trên đường hàn, chương trình chọn nghiệm <b>gần tư thế trước nhất</b> để robot đi mượt, không nhảy tư thế giữa chừng.</p>
+  <div class="ex"><p class="ex-t">Ví dụ 7.2: điểm đầu đường hàn φ = 0°</p>
+    <p>P = (550; 0; 200) mm, a = (−0,707; 0; −0,707). Lùi 230 mm theo a: p<sub>W</sub> = (712,6; 0; 362,6) mm. Giải ra 8 nghiệm, nghiệm được dùng là θ = (0°; 43,19°; 3,62°; 180°; 91,82°; 0°), tức góc robot S = 0°, L = 46,81°, U = 3,62°, R = 180°, B = 91,82°, T = 0°. Thay ngược vào động học thuận, sai số dưới 10⁻¹² mm.</p>
+  </div>
+
+  <h4>Bước 4: lập quỹ đạo như chương trình hàn thật</h4>
+  <div class="tbl"><table>
+    <tr><th>Giai đoạn</th><th>Cách tính</th><th>Khung hình</th></tr>
+    <tr><td>1. Từ tư thế gốc tới điểm tiếp cận</td><td>nội suy góc khớp, dạng chữ S mượt: s = 3t² − 2t³</td><td>60</td></tr>
+    <tr><td>2. Tiến mỏ hàn vào mối hàn</td><td>đường thẳng 60 mm theo trục a, giải ngược từng điểm</td><td>25</td></tr>
+    <tr><td>3. Hàn một vòng</td><td>241 điểm φ = 0° … 360°, giải ngược từng điểm</td><td>241</td></tr>
+    <tr><td>4. Rút mỏ hàn ra</td><td>đường thẳng ngược lại</td><td>25</td></tr>
+    <tr><td>5. Về tư thế gốc</td><td>nội suy góc khớp</td><td>60</td></tr>
+  </table></div>
+
+  <h3>7.3 Dùng bản mô phỏng</h3>
+  <ul>
+    <li><b>▶ Chạy / ⏸ Dừng</b>, thanh trượt để tua tới khung hình bất kỳ, chọn tốc độ 0,5× đến 4×.</li>
+    <li><b>Góc nhìn:</b> toàn cảnh, cận mối hàn (camera bám mỏ hàn), cận mối nối, từ trên xuống, nhìn ngang, bám cổ tay, nhìn từ phía sau robot. Ở góc nhìn cố định có thể kéo để xoay, cuộn hoặc chụm hai ngón để phóng to.</li>
+    <li><b>Bảng góc 6 khớp</b> S L U R B T: cột θ D-H là góc dùng trong công thức, cột góc robot là số hiện trên tay dạy Yaskawa, thanh màu cho biết khớp đang ở đâu trong giới hạn.</li>
+    <li><b>Thử xoay riêng một khớp:</b> cộng thêm vài chục độ vào một khớp để thấy mỏ hàn rời khỏi đường hàn ngay. Đó là lý do phải giải động học ngược chính xác.</li>
+  </ul>
+  <div class="tries"><button class="try" type="button" data-weld="test:4">▶ Thử gập cổ tay B thêm 40°</button><button class="try" type="button" data-weld="cam:joint">▶ Nhìn cận mối nối</button></div>
+
+  <h3>7.4 Kiến thức lấy từ từng chương</h3>
+  <p>Mỗi phần của đồ án dùng đúng một phần lý thuyết phía trên. Bấm vào tên chương để mở lại phần đó.</p>
+  <div class="wmap">
+    <div class="box"><a class="wch" href="#chuong-1">Chương 1 · Giới thiệu robot →</a><p>Chọn <b>robot tay khớp 6 bậc</b> vì đường hàn yên ngựa cần cả 3 bậc vị trí và 3 bậc hướng. Đọc bảng thông số GP7 (tầm với 927 mm, tải 7 kg, độ lặp lại ±0,03 mm, giới hạn góc từng trục) để biết robot với tới mối hàn và lấy kích thước khâu.</p></div>
+    <div class="box"><a class="wch" href="#chuong-2">Chương 2 · Thành phần robot →</a><p>Mỗi khớp S, L, U, R, B, T là một <b>động cơ servo + hộp số harmonic</b> có encoder đo góc. Bảng góc khớp trong mô phỏng chính là số encoder sẽ đọc. Độ lặp lại của robot quyết định đường hàn có đều hay không.</p></div>
+    <div class="box"><a class="wch" href="#chuong-3">Chương 3 · Phép biến đổi →</a><p>Hướng mỏ hàn là <b>ma trận quay R = [n s a]</b>, ghép với vị trí P thành ma trận thuần nhất T. Đổi điểm hàn từ hệ ống sang hệ robot bằng P<sub>robot</sub> = C + R<sub>O</sub>·P<sub>ống</sub>.</p></div>
+    <div class="box"><a class="wch" href="#chuong-4">Chương 4 · Động học thuận →</a><p>Lập <b>bảng D-H của GP7</b> theo quy trình 6 bước, dùng ma trận Aᵢ chuẩn: ⁰T = A₁·A₂·…·A₆·T<sub>mỏ hàn</sub>. Khâu 4–5–6 chính là cổ tay cầu ở cuối chương 4. Mô hình 3D được vẽ từ các gốc hệ {0}…{6}.</p></div>
+    <div class="box"><a class="wch" href="#chuong-5">Chương 5 · Động học ngược →</a><p><b>Tách cổ tay</b>, atan2 cho θ₁, định lý cos cho θ₃, Cramer cho θ₂, rồi ³R₆ cho θ₄ θ₅ θ₆. Chọn trong 8 nghiệm một nghiệm gần tư thế trước để robot đi liền mạch.</p></div>
+    <div class="box"><a class="wch" href="#chuong-6">Chương 6 · Jacobian →</a><p>Tính <b>Jacobian 6×6</b> ở từng tư thế. det J ≠ 0 suốt đường hàn và sin θ₅ không về 0, nghĩa là robot <b>không đi qua điểm kỳ dị</b>, các khớp không phải quay nhanh bất thường.</p></div>
+  </div>
+  <div class="ex"><p class="ex-t">Bảng D-H của GP7 dùng trong đồ án (chương 4)</p>
+    <div class="tbl"><table>
+      <tr><th>Khâu</th><th>aᵢ (mm)</th><th>αᵢ</th><th>dᵢ (mm)</th><th>θᵢ</th><th>Trục Yaskawa</th></tr>
+      <tr><td>1</td><td>40</td><td>+90°</td><td>330</td><td>θ₁</td><td>S</td></tr>
+      <tr><td>2</td><td>445</td><td>0</td><td>0</td><td>θ₂</td><td>L = 90° − θ₂</td></tr>
+      <tr><td>3</td><td>40</td><td>+90°</td><td>0</td><td>θ₃</td><td>U</td></tr>
+      <tr><td>4</td><td>0</td><td>−90°</td><td>440</td><td>θ₄</td><td>R</td></tr>
+      <tr><td>5</td><td>0</td><td>+90°</td><td>0</td><td>θ₅</td><td>B</td></tr>
+      <tr><td>6</td><td>0</td><td>0</td><td>80</td><td>θ₆</td><td>T</td></tr>
+    </table></div>
+    <p>Kiểm tra: tầm với xa nhất = 40 + 445 + √(40² + 440²) = 927 mm, đúng con số R927 trong catalog GP7.</p>
+  </div>
+
+  <h3>7.5 Kết quả và kiểm chứng</h3>
+  <div class="tbl"><table>
+    <tr><th>Tiêu chí</th><th>Kết quả</th></tr>
+    <tr><td>Sai số vị trí đầu mỏ hàn, thay nghiệm ngược vào động học thuận</td><td>lớn nhất 4,9·10⁻¹³ mm trên cả 411 khung hình</td></tr>
+    <tr><td>Giới hạn khớp khi hàn (góc robot)</td><td>S −28,9…28,9°, L 9,5…46,8°, U −62,5…3,6°, R −180…180°, B 27…91,8°, T −42,1…42,1°: <b>cả 6 khớp nằm trong giới hạn</b></td></tr>
+    <tr><td>Điểm kỳ dị (chương 6)</td><td>|det J| nhỏ nhất 0,0139, |sin θ₅| nhỏ nhất 0,45 khi hàn: không gặp kỳ dị</td></tr>
+    <tr><td>So với bản MATLAB của đồ án</td><td>cùng công thức, cùng số; góc khớp trùng nhau tới 2·10⁻¹⁵ rad</td></tr>
+  </table></div>
+  <p>Một điều thú vị: khớp cổ tay <b>R xoay gần trọn 360°</b> trong một vòng hàn vì mỏ hàn phải đi vòng quanh ống nhỏ. GP7 cho phép R quay ±190° nên vẫn vừa, nhưng robot có giới hạn R nhỏ hơn sẽ phải hàn làm hai nửa vòng.</p>
+  <p class="note">Bản chính của đồ án viết bằng MATLAB (các file gp7_dong_hoc_thuan.m, gp7_dong_hoc_nguoc.m, duong_han_ong.m, lap_quy_dao.m). Bản web này viết lại đúng các hàm đó bằng JavaScript để ai cũng mở xem được trên máy tính hoặc điện thoại.</p>
+
+  <div class="quiz"><b>Tự kiểm tra</b>
+    <details><summary>Vì sao đường hàn yên ngựa cần robot 6 bậc, không dùng robot 3 hay 4 bậc được?</summary>Đầu mỏ hàn phải đúng vị trí (3 bậc: x, y, z) và hướng mỏ hàn đổi liên tục quanh cả ba trục (3 bậc nữa). Robot SCARA 4 bậc chỉ xoay được quanh trục đứng nên không nghiêng mỏ hàn theo sườn ống được.</details>
+    <details><summary>Ở φ = 90°, z của điểm hàn bằng bao nhiêu?</summary>z = √(R² − r²) = √(100² − 50²) = 86,6 mm, thấp hơn đỉnh 13,4 mm. Đó là độ "võng" của yên ngựa.</details>
+    <details><summary>Vì sao phải lùi (d₆ + 150 mm) theo trục a để ra tâm cổ tay?</summary>Từ tâm cổ tay W tới mặt bích là d₆ = 80 mm, từ mặt bích tới đầu mỏ hàn thêm 150 mm, cả hai đều dọc trục z₆ = a. Lùi đúng đoạn đó thì ra W, và W chỉ phụ thuộc θ₁ θ₂ θ₃.</details>
+    <details><summary>Có 8 nghiệm, sao không lấy luôn nghiệm số 1 ở mọi điểm?</summary>Thứ tự nghiệm có thể đổi giữa hai điểm liền nhau. Lấy cứng nghiệm số 1 thì robot có lúc nhảy từ khuỷu trên sang khuỷu dưới hoặc lật cổ tay giữa đường hàn. Chọn nghiệm gần tư thế trước giữ cho mọi khớp đổi ít nhất.</details>
+  </div>
+</article>
+
   </div>
   <aside class="lab" id="lab" hidden aria-label="Phòng thí nghiệm robot">
-    <div class="stage">
+    <div class="stage wd" id="weldStage">
+    <canvas id="viewW" aria-label="Mô phỏng 3D robot GP7 hàn ống chữ T"></canvas>
+    <div class="stage-tools">
+      <select class="btn" id="wCam" aria-label="Góc nhìn">
+        <option value="full">Toàn cảnh</option><option value="weld">Cận mối hàn (bám mỏ hàn)</option><option value="joint">Cận mối nối</option>
+        <option value="top">Từ trên xuống</option><option value="side">Nhìn ngang</option><option value="wrist">Bám cổ tay</option><option value="back">Sau lưng robot</option>
+      </select>
+      <button class="btn primary" id="wPlay" type="button">▶ Chạy</button>
+    </div>
+    <figure class="wcut"><svg id="wCut" viewBox="-1.15 -1.35 2.3 2.05" aria-label="Mặt cắt tại mối hàn"></svg><figcaption>Mặt cắt tại mối hàn</figcaption></figure>
+    <div class="legend"><span style="color:#9466bd"><b>n</b></span><span style="color:#2ca02c"><b>s</b> (hướng đi)</span><span style="color:#d62728"><b>a</b> (trục mỏ hàn)</span><span style="color:#d6336c"><b>●</b> tâm cổ tay W</span></div>
+  </div>
+    <section class="card wd" id="weldPanel">
+      <h2>Chương trình hàn của GP7</h2>
+      <div class="wphase" id="wPhase"></div>
+      <div class="row wctl">
+        <button class="btn" id="wRestart" type="button">↺ Chạy lại từ đầu</button>
+        <label class="note" style="margin:0">Tốc độ <select class="btn" id="wSpeed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        <span class="note" style="margin:0">Khung hình <b id="wFrame"></b></span>
+      </div>
+      <input type="range" id="wSeek" min="0" max="410" value="0" aria-label="Tua khung hình" class="wseek">
+      <div class="winfo" id="wInfo"></div>
+      <div class="sub">Góc 6 khớp</div>
+      <div class="scroll"><table class="dh wj"><thead><tr><th>Khớp</th><th>θ D-H (°)</th><th>Góc robot (°)</th><th>Giới hạn</th></tr></thead><tbody id="wJoints"></tbody></table></div>
+      <p class="note">Góc robot là số hiện trên tay dạy Yaskawa: L = 90° − θ₂, các khớp khác bằng θ D-H.</p>
+      <div class="sub">Thử xoay riêng một khớp</div>
+      <div class="row"><select class="btn" id="wTestJ" aria-label="Chọn khớp"></select><input type="range" id="wTest" min="-60" max="60" step="5" value="0" aria-label="Góc lệch thêm"><b id="wTestV">0°</b><button class="btn" id="wTestOff" type="button">Bỏ thử</button></div>
+      <div class="sub">Kỳ dị (chương 6)</div>
+      <p class="note" id="wJac" style="margin-top:0"></p>
+      <div class="row" style="margin-top:8px"><label class="note" style="margin:0"><input type="checkbox" id="wTags" checked> Nhãn khớp</label><label class="note" style="margin:0"><input type="checkbox" id="wAxes" checked> Trục n, s, a và tâm cổ tay W</label></div>
+    </section>
+    <div class="stage std">
     <canvas id="view" aria-label="Mô hình 3D tay robot"></canvas>
     <div class="stage-tools">
       <button class="btn" id="btnFrames" aria-pressed="true">Ẩn hệ tọa độ</button>
@@ -1359,7 +1513,7 @@
     </div>
     <div class="legend"><span style="color:var(--x)"><b>x</b></span><span style="color:var(--y)"><b>y</b></span><span style="color:var(--z)"><b>z</b> (trục khớp)</span><span>· kéo để xoay, cuộn để phóng</span></div>
   </div>
-    <section class="card" id="dhCard">
+    <section class="card std" id="dhCard">
       <h2>Bảng tham số D-H <button class="btn mob-only" id="btnDhEdit" type="button">Sửa a, α, d</button></h2>
       <div class="scroll">
         <table class="dh">
@@ -1460,6 +1614,7 @@
 <script src="js/08-tro-ly-chat.js"></script>
 <script src="js/09-sach-bai-giang.js"></script>
 <script src="js/10-khoi-dong.js"></script>
+<script src="js/11-han-ong.js"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>
