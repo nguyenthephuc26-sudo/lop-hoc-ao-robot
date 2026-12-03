@@ -15,7 +15,7 @@ function solveIK(){
   const c3=(px*px+py*py+zp*zp-a2*a2-a3*a3)/(2*a2*a3);
   const stepsHTML=[
     `Hạ gốc về vai: <code>p'_z = p_z − d₁ = ${pz.toFixed(3)} − ${d1} = ${zp.toFixed(3)}</code>`,
-    `Định lý cos cho tam giác vai–khuỷu–đầu tay: <code>c₃ = (pₓ²+p_y²+p'_z² − a₂² − a₃²) / (2a₂a₃) = ${c3.toFixed(4)}</code>`
+    `Định lý cos cho tam giác vai–khuỷu–đầu tay: ${TX(String.raw`c_3=\dfrac{p_x^2+p_y^2+p_z'^2-a_2^2-a_3^2}{2a_2a_3}=`+TN(c3.toFixed(4)),`c₃ = (pₓ²+p_y²+p'_z² − a₂² − a₃²) / (2a₂a₃) = ${c3.toFixed(4)}`)}`
   ];
   if(Math.abs(c3)>1+1e-9){msg.className='msg bad';msg.innerHTML=`|c₃| = ${Math.abs(c3).toFixed(3)} > 1 nên điểm nằm ngoài vùng làm việc (khoảng cách từ vai phải nằm trong [${Math.abs(a2-a3).toFixed(2)}; ${(a2+a3).toFixed(2)}] m).`;
     st.innerHTML=stepsHTML.map(s=>`<li>${s}</li>`).join('');return;}
@@ -69,7 +69,7 @@ function setLine(l,pts){l.geometry.dispose();l.geometry=new THREE.BufferGeometry
 function txtSprite(){const c=document.createElement('canvas');c.width=512;c.height=88;const tex=new THREE.CanvasTexture(c);
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,sizeAttenuation:false}));s.renderOrder=4;s.scale.set(0.055*512/88,0.055,1);s.userData={c,tex,t:''};return s;}
 function setTxt(s,t,col,bg){if(s.userData.t===t+col)return;s.userData.t=t+col;const g=s.userData.c.getContext('2d');g.clearRect(0,0,512,88);
-  g.font='600 38px JetBrains Mono, monospace';const w=Math.min(504,g.measureText(t).width+34);
+  g.font='600 38px IBM Plex Mono, monospace';const w=Math.min(504,g.measureText(t).width+34);
   if(bg){g.fillStyle=bg;g.beginPath();g.roundRect?g.roundRect(256-w/2,8,w,72,16):g.rect(256-w/2,8,w,72);g.fill();}
   g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,256,45);s.userData.tex.needsUpdate=true;}
 const lbCube=txtSprite(),lbT1=txtSprite(),lbRho=txtSprite();lbT1.scale.multiplyScalar(.75);lbRho.scale.multiplyScalar(.75);cubeGrp.add(lbCube,lbT1,lbRho);
@@ -78,6 +78,8 @@ if(THREE.TransformControls){tc=new THREE.TransformControls(camera,canvas);tc.set
   tc.addEventListener('dragging-changed',e=>{controls.enabled=!e.value;if(!e.value&&document.getElementById('cubeFollow').checked)cubeFollow(true);});
   tc.addEventListener('objectChange',()=>{if(cube.position.z<0)cube.position.z=0;cubeMoved(true);});}
 
+const TX=(t,alt)=>{try{return window.katex?katex.renderToString(t,{throwOnError:true,strict:"ignore"}):`<code>${alt}</code>`}catch(e){return `<code>${alt}</code>`}};
+const TN=v=>String(v).replace(/[.,]/,"{,}");
 const c3f=(v,n=3)=>(Math.abs(v)<5e-4?0:v).toFixed(n).replace('.',',');
 function ikParts(p){const d1=dh[0].d,a2=dh[1].a,a3=dh[2].a;const r=Math.hypot(p.x,p.y),zp=p.z-d1,rho=Math.hypot(r,zp);
   const c3=(rho*rho-a2*a2-a3*a3)/(2*a2*a3);return {d1,a2,a3,r,zp,rho,c3,lo:Math.abs(a2-a3),hi:a2+a3,ok:Math.abs(c3)<=1+1e-9&&p.z>=-1e-9};}
@@ -108,15 +110,15 @@ function cubeInfo(k,p){const el=document.getElementById('cubeInfo');
   <ol class="cube-steps">
    <li><i style="background:#7048e8"></i>Nhìn từ trên xuống: <code>θ₁ = atan2(y, x) = ${c3f(Math.atan2(p.y,p.x)/D,1)}°</code> (hoặc θ₁ + 180°, vai quay ngược)</li>
    <li><i style="background:#0b6bcb"></i>Khoảng cách trên sàn <code>r = √(x² + y²) = ${c3f(k.r)}</code>, độ cao so với vai <code>p′_z = z − d₁ = ${c3f(k.zp)}</code></li>
-   <li><i style="background:#d9480f"></i>Vai tới điểm: <code>ρ = √(r² + p′_z²) = ${c3f(k.rho)}</code>. Có nghiệm khi ${c3f(k.lo,2)} ≤ ρ ≤ ${c3f(k.hi,2)} (vỏ cầu xanh, trừ quả cầu đỏ)</li>
-   <li>Định lý cos: <code>c₃ = (ρ² − a₂² − a₃²)/(2a₂a₃) = ${c3f(k.c3,4)}</code>${Math.abs(k.c3)<=1?`, <code>θ₃ = ±${c3f(t3/D,1)}°</code>`:' &gt; 1 nên <b>vô nghiệm</b>'}</li>
+   <li><i style="background:#d9480f"></i>Vai tới điểm: ${TX(String.raw`\rho=\sqrt{r^2+p_z'^2}=`+TN(c3f(k.rho)),`ρ = √(r² + p′_z²) = ${c3f(k.rho)}`)}. Có nghiệm khi ${c3f(k.lo,2)} ≤ ρ ≤ ${c3f(k.hi,2)} (vỏ cầu xanh, trừ quả cầu đỏ)</li>
+   <li>Định lý cos: ${TX(String.raw`c_3=\dfrac{\rho^2-a_2^2-a_3^2}{2a_2a_3}=`+TN(c3f(k.c3,4)),`c₃ = (ρ² − a₂² − a₃²)/(2a₂a₃) = ${c3f(k.c3,4)}`)}${Math.abs(k.c3)<=1?`, <code>θ₃ = ±${c3f(t3/D,1)}°</code>`:' &gt; 1 nên <b>vô nghiệm</b>'}</li>
    ${Math.abs(k.c3)<=1?`<li><code>θ₂ = atan2(p′_z, r) − atan2(a₃s₃, a₂ + a₃c₃) = ${c3f(t2/D,1)}°</code> (θ₃ &gt; 0) hoặc <code>${c3f(t2b/D,1)}°</code> (θ₃ &lt; 0)</li>`:''}
   </ol>`;}
 function cubeFollow(){const Q=ikAll(cube.position);if(!Q.length)return;const q0=dh.map(r=>r.th);let best=Q[0],bd=1e9;
   Q.forEach(q=>{const d=q.reduce((s,v,i)=>s+Math.abs(wrap(v-q0[i])),0);if(d<bd){bd=d;best=q;}});stopAnim();dh.forEach((r,i)=>r.th=best[i]);update();}
 function cubeFromInputs(){if(cubeLock||!cubeOn)return;const v=['x','y','z'].map(a=>parseFloat(document.getElementById('p'+a).value));if(v.some(isNaN))return;
   cube.position.set(v[0],v[1],Math.max(0,v[2]));cubeMoved(false);}
-function setCube(on){cubeOn=on;const b=document.getElementById('btnCube');b.setAttribute('aria-pressed',on);b.textContent=on?'Tắt khối vuông':'🎯 Khối vuông kéo thả';
+function setCube(on){cubeOn=on;const b=document.getElementById('btnCube');b.setAttribute('aria-pressed',on);b.textContent=on?'Tắt khối vuông':'Khối vuông kéo thả';
   ['btnCubeGo','cubeFollowL','cubeWsL','cubeInfo','cubeHelp'].forEach(id=>document.getElementById(id).hidden=!on);
   if(on){if(!isAnthro())loadPreset('anthro');if(!cubeCamDone){cubeCamDone=true;controls.target.set(0.1,0,0.3);camera.position.set(1.55,-1.7,1.25);controls.update();}const v=['x','y','z'].map(a=>parseFloat(document.getElementById('p'+a).value)||0);cube.position.set(v[0],v[1],Math.max(0,v[2]));cubeMoved(false);}}
 function cubeGo(){['x','y','z'].forEach(a=>document.getElementById('p'+a).value=+cube.position[a].toFixed(3));solveIK();}

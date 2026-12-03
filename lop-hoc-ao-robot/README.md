@@ -1,6 +1,6 @@
 # Lớp học ảo Robot
 
-Sách bài giảng tương tác cho môn Kỹ thuật Robot (bài giảng TS. Nguyễn Hoàng Giáp). Menu có 7 chương. Chương 1–3 là lý thuyết. Chương 4–6 có lý thuyết bên trái, tay máy 3 khớp dạng người (RRR) 3D và bảng điều khiển bên phải. Chương 7 là đồ án: robot Yaskawa GP7 6 khớp hàn mối nối ống chữ T, mô phỏng 3D. Trong lý thuyết có các nút "▶ Thử" để robot chạy đúng ví dụ đang đọc.
+Sách bài giảng tương tác cho môn Kỹ thuật Robot (bài giảng TS. Nguyễn Hoàng Giáp). Menu có 7 chương. Chương 1–3 là lý thuyết. Chương 4–6 có lý thuyết bên trái, tay máy 3 khớp dạng người (RRR) 3D và bảng điều khiển bên phải. Chương 7 là đồ án: robot Yaskawa GP7 6 khớp hàn mối nối ống chữ T, mô phỏng 3D. Trong lý thuyết có các nút "Thử" để robot chạy đúng ví dụ đang đọc. Giao diện kiểu "bản vẽ kỹ thuật": mỗi chương là một tờ bản vẽ có khung tên, cuối tờ có nút sang chương trước hoặc chương sau, công thức trình bày như LaTeX.
 
 - **Chương 1 – Giới thiệu robot công nghiệp:** định nghĩa, lịch sử, số liệu thị trường, bộ phận tay máy, bậc tự do, không gian làm việc, 5 kiểu cấu hình, robot di động, đọc bảng thông số Motoman GP7. 6 ví dụ.
 - **Chương 2 – Các thành phần của robot:** dòng công suất, bộ truyền (bánh răng, vít me, đai, harmonic drive), tỉ số truyền tối ưu, động cơ khí nén, thủy lực, điện, độ chính xác và độ lặp lại, encoder, cảm biến lực, khoảng cách, thị giác. 11 ví dụ tính.
@@ -15,7 +15,7 @@ Sách bài giảng tương tác cho môn Kỹ thuật Robot (bài giảng TS. Ng
 
 1. Giải nén file .zip.
 2. Nhấp đúp vào `index.html` để mở bằng Chrome, Edge hoặc Firefox.
-3. Máy cần có mạng ở lần mở đầu tiên để tải thư viện 3D (Three.js). Ngoài ra không cần cài thêm gì, cũng không cần server.
+3. Máy cần có mạng ở lần mở đầu tiên để tải thư viện 3D (Three.js), KaTeX và font chữ. Ngoài ra không cần cài thêm gì, cũng không cần server.
 
 ## Cấu trúc thư mục
 
@@ -109,9 +109,10 @@ Bảng D-H GP7 (mm): a = (40, 445, 40, 0, 0, 0), α = (90°, 0, 90°, −90°, 9
 
 - HTML, CSS, JavaScript thuần, không cần build.
 - [Three.js r128](https://threejs.org) để vẽ 3D, OrbitControls để xoay và phóng to bằng chuột hoặc ngón tay, TransformControls để kéo khối vuông đích ở chương 5.
+- [KaTeX 0.16](https://katex.org) để vẽ công thức kiểu LaTeX. Công thức trong bài đã được vẽ sẵn lúc đóng gói, KaTeX chỉ cần thêm cho các bước giải động học ngược hiện ra lúc chạy.
+- Font IBM Plex Sans Condensed, Source Serif 4, IBM Plex Mono (Google Fonts), đều có đủ dấu tiếng Việt.
 - Tìm kiếm BM25 tự viết, chạy hoàn toàn trong trình duyệt, không gọi API nên không tốn phí.
 
 ## Hướng phát triển
 
 - Mức 3 của chatbot: AI (Ollama chạy trên máy, hoặc API) đọc các đoạn bài giảng tìm được rồi trả lời.
-- Đưa lên GitHub Pages và đóng gói thành app cài được trên điện thoại (PWA).

@@ -29,6 +29,7 @@ function showLabOnPhone(){if(isMob())setMode('lab');else if(matchMedia('(max-wid
 document.getElementById('btnDhEdit').addEventListener('click',e=>{const c=document.getElementById('dhCard');c.classList.toggle('edit');e.target.textContent=c.classList.contains('edit')?'Ẩn a, α, d':'Sửa a, α, d';});
 function needLab(n){if(curTab!==LAB_CH[n])goChapter(n,{keepScroll:true});}
 document.querySelectorAll('.chapnav button').forEach(b=>b.addEventListener('click',()=>{goChapter(b.dataset.ch);labChanged=false;}));
+document.querySelectorAll('.pager .pg').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.top){window.scrollTo({top:0,behavior:'smooth'});return;}goChapter(b.dataset.go);labChanged=false;}));
 window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#chuong-([1-7])$/);if(m&&+m[1]!==curCh)goChapter(m[1]);});
 document.addEventListener('click',e=>{const b=e.target.closest('.try,.ask');if(!b)return;
   if(b.classList.contains('ask')){openChat();send(b.dataset.text||b.textContent);return;}

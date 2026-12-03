@@ -24,21 +24,21 @@ function applyTheme(){
 }
 let axisCols=['#d23c3c','#2f9e44','#2b6fd6'];
 
-const matLink=new THREE.MeshStandardMaterial({color:0xf08c00,roughness:.45,metalness:.1});
-const matJoint=new THREE.MeshStandardMaterial({color:0x455a6e,roughness:.5,metalness:.3});
-const matBase=new THREE.MeshStandardMaterial({color:0x6b7c8d,roughness:.6});
+const matLink=new THREE.MeshStandardMaterial({color:0x4a74ad,roughness:.5,metalness:.15});
+const matJoint=new THREE.MeshStandardMaterial({color:0x1c2b4a,roughness:.5,metalness:.3});
+const matBase=new THREE.MeshStandardMaterial({color:0x8a8475,roughness:.7});
 const base=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.11,0.04,40),matBase);
 base.rotation.x=Math.PI/2;base.position.z=0.02;scene.add(base);
 
 const links=[],joints=[];
 for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,1,24),matLink);scene.add(m);links.push(m);}
 for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.09,32),matJoint);scene.add(m);joints.push(m);}
-const tool=new THREE.Mesh(new THREE.SphereGeometry(0.028,24,16),new THREE.MeshStandardMaterial({color:0x0b6bcb}));scene.add(tool);
+const tool=new THREE.Mesh(new THREE.SphereGeometry(0.028,24,16),new THREE.MeshStandardMaterial({color:0xb3361f}));scene.add(tool);
 const target=new THREE.Mesh(new THREE.SphereGeometry(0.03,24,16),new THREE.MeshStandardMaterial({color:0xe03131,transparent:true,opacity:.75}));
 target.visible=false;scene.add(target);
 
 function label(text,color){const c=document.createElement('canvas');c.width=128;c.height=64;const g=c.getContext('2d');
-  g.font='600 40px JetBrains Mono, monospace';g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.fillText(text,64,32);
+  g.font='600 40px IBM Plex Mono, monospace';g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.fillText(text,64,32);
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(0.08,0.04,1);return s;}
 const frames=[];
 for(let i=0;i<4;i++){const g=new THREE.Group();const lines=[];const L=0.12;

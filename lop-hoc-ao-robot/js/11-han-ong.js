@@ -74,7 +74,7 @@ const dhToRobot=q=>q.map((v,j)=>j===1?90-v/D2R:v/D2R);
 /* ---- Giao diện chương 7: cảnh 3D, bảng góc khớp, mặt cắt, góc nhìn, đồ thị, 8 nghiệm, nhập góc, vận tốc, đổi ống ---- */
 const root=document.getElementById('weldStage');if(!root)return;
 const $=id=>document.getElementById(id);
-const MAU6=['#d91a1a','#ff8c00','#e6cc00','#1aa633','#00b3e6','#9933cc'];
+const MAU6=['#c0392b','#d98e04','#2f5d9e','#3a7d44','#1f8a8a','#7a4f9a'];
 const TEN_DAY=['S · xoay thân','L · cánh tay dưới','U · cánh tay trên','R · xoay cổ tay','B · gập cổ tay','T · xoay mặt bích'];
 const GD=['','1. Từ tư thế gốc đi tới điểm tiếp cận','2. Tiến mỏ hàn vào mối hàn','3. ĐANG HÀN quanh mối nối ống','4. Rút mỏ hàn ra','5. Về tư thế gốc'];
 const VMAX=[375,315,410,550,550,1000];            // tốc độ tối đa từng trục GP7 theo catalog (°/s)
@@ -99,7 +99,7 @@ function sprite(text,bg){const c=document.createElement('canvas');c.width=64;c.h
   g.fillStyle=bg;g.beginPath();g.arc(32,32,26,0,7);g.fill();g.fillStyle='#fff';g.font='700 34px Be Vietnam Pro, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,32,34);
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(.05,.05,1);s.renderOrder=5;scene.add(s);return s;}
 function axisLabel(text,color){const c=document.createElement('canvas');c.width=96;c.height=48;const g=c.getContext('2d');
-  g.font='700 30px JetBrains Mono, monospace';g.textAlign='center';g.textBaseline='middle';g.lineWidth=6;g.strokeStyle='rgba(255,255,255,.85)';g.strokeText(text,48,26);g.fillStyle=color;g.fillText(text,48,26);
+  g.font='700 30px IBM Plex Mono, monospace';g.textAlign='center';g.textBaseline='middle';g.lineWidth=6;g.strokeStyle='rgba(255,255,255,.85)';g.strokeText(text,48,26);g.fillStyle=color;g.fillText(text,48,26);
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(.07,.035,1);s.renderOrder=7;return s;}
 function setFaded(on){[...robot.links,...robot.drums].forEach(m=>{m.material.transparent=on;m.material.opacity=on?0.35:1;m.material.depthWrite=!on;m.material.needsUpdate=true;});}
 const inLim=(q,j)=>{const g=GP7.ghDH[j];for(let k=-1;k<=1;k++){const d=q/D2R+360*k;if(d>=g[0]-1e-6&&d<=g[1]+1e-6)return true;}return false;};
@@ -139,8 +139,8 @@ function build(){built=true;
   buildPipes();
   sparks=new THREE.Points(new THREE.BufferGeometry().setFromPoints(Array.from({length:40},()=>new THREE.Vector3())),new THREE.PointsMaterial({color:0xffa31a,size:.009}));scene.add(sparks);
   /* robot GP7 */
-  const mXam=new THREE.MeshStandardMaterial({color:0x5b5f66,roughness:.55,metalness:.3});
-  const mXanh=new THREE.MeshStandardMaterial({color:0x1d5fbf,roughness:.45,metalness:.2});
+  const mXam=new THREE.MeshStandardMaterial({color:0x3a3f46,roughness:.55,metalness:.35});
+  const mXanh=new THREE.MeshStandardMaterial({color:0xe9e4d6,roughness:.5,metalness:.1});
   const mDen=new THREE.MeshStandardMaterial({color:0x26282b,roughness:.4,metalness:.5});
   robot.links=[cyl(.09,mXam),cyl(.06,mXanh),cyl(.045,mXanh),cyl(.05,mXanh),cyl(.038,mXanh),cyl(.03,mXam),cyl(.012,mDen)];
   const nozzle=new THREE.Mesh(new THREE.CylinderGeometry(.006,.016,.04,20),new THREE.MeshStandardMaterial({color:0xb08d57,metalness:.7,roughness:.3}));scene.add(nozzle);robot.nozzle=nozzle;
@@ -255,7 +255,7 @@ function drawChart(){const cv=$('wChart');if(!cv||!QD)return;const w=cv.clientWi
   const span=ymax-ymin||1,stp=[1,2,5,10,20,30,45,60,90,180].find(s=>span/s<=6)||180;ymin=Math.floor(ymin/stp)*stp;ymax=Math.ceil(ymax/stp)*stp;
   const X=x=>L+(x-xmin)/(xmax-xmin)*pw,Y=y=>T+(ymax-y)/(ymax-ymin)*ph;
   if(mode==='q'){const a=QD.nDi+QD.nTc,b=a+QD.N;g.fillStyle='rgba(217,72,15,.10)';g.fillRect(X(a),T,X(b)-X(a),ph);}
-  g.font='11px JetBrains Mono, monospace';g.fillStyle=mut;g.strokeStyle=line;g.lineWidth=1;g.textAlign='right';g.textBaseline='middle';
+  g.font='11px IBM Plex Mono, monospace';g.fillStyle=mut;g.strokeStyle=line;g.lineWidth=1;g.textAlign='right';g.textBaseline='middle';
   for(let y=ymin;y<=ymax+1e-9;y+=stp){g.beginPath();g.moveTo(L,Y(y));g.lineTo(L+pw,Y(y));g.stroke();g.fillText(String(y).replace('-','−'),L-4,Y(y));}
   g.textAlign='center';g.textBaseline='top';const xt=mode==='q'?[0,100,200,300,400]:[0,90,180,270,360];xt.forEach(x=>{if(x<=xmax)g.fillText(x,X(x),T+ph+4);});
   g.fillText(xl,L+pw/2,T+ph+19);
@@ -344,7 +344,7 @@ function show(i){cur=Math.max(0,Math.min(QD.fr.length-1,i|0));const fr=QD.fr[cur
   $('wManOut').innerHTML=manQ?`<div class="mat" style="margin-top:10px">${matHTML(T,'⁰T đầu mỏ hàn = A₁·A₂·A₃·A₄·A₅·A₆·T mỏ hàn (m)')}</div><p class="note">Góc robot trên tay dạy: ${GP7.ten.map((t,j)=>`${t} = ${vn(gr[j])}°`).join(', ')}.</p>`:'';
   const dJ=det(jacobian(q));$('wJac').innerHTML=`det J = <b>${vn(dJ*1000,2)}·10⁻³</b> · sin θ₅ = <b>${vn(Math.sin(q[4]),2)}</b>`+
     (Math.abs(Math.sin(q[4]))<0.05?' <span class="wwarn">gần kỳ dị cổ tay (θ₅ ≈ 0)</span>':Math.abs(dJ)<1e-3?' <span class="wwarn">gần kỳ dị</span>':' <span class="wok">xa kỳ dị</span>');
-  $('wPlay').textContent=playing?'⏸ Dừng':'▶ Chạy';
+  $('wPlay').textContent=playing?'Dừng':'Chạy';$('wPlay').classList.toggle('is-playing',playing);
   drawChart();
 }
 function loop(t){requestAnimationFrame(loop);const vis=root.offsetParent!==null&&!document.getElementById('lab').hidden;if(!vis){lastT=t;return;}
